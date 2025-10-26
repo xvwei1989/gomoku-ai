@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五子棋 - AI对战</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>五子棋</h1>
+            <p>与AI对战，利用并行计算的智能五子棋</p>
+        </header>
+
+        <main>
+            <div class="game-container">
+                <div class="board-container">
+                    <canvas id="game-board"></canvas>
+                    <div id="game-message" class="game-message"></div>
+                </div>
+
+                <div class="controls">
+                    <div class="difficulty-container">
+                        <label for="difficulty">AI难度：</label>
+                        <select id="difficulty">
+                            <option value="1">简单</option>
+                            <option value="2" selected>中等</option>
+                            <option value="3">困难</option>
+                            <option value="4">专家</option>
+                        </select>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="new-game">新游戏</button>
+                        <button id="undo">悔棋</button>
+                    </div>
+
+                    <div class="game-info">
+                        <div class="status">
+                            <p>当前玩家: <span id="current-player">黑棋（你）</span></p>
+                            <p>思考时间: <span id="thinking-time">0</span>秒</p>
+                        </div>
+
+                        <div class="stats">
+                            <h3>游戏统计</h3>
+                            <p>总局数: <span id="total-games">0</span></p>
+                            <p>玩家胜利: <span id="player-wins">0</span></p>
+                            <p>AI胜利: <span id="ai-wins">0</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>五子棋AI游戏 | 使用并行计算优化</p>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+    <script src="ai.js"></script>
+</body>
+</html>
